@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Videografie – Jonas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-video">
+
+  <nav class="nav">
+    <a href="index.html" class="logo">JONAS</a>
+    <div class="nav-links">
+      <a href="code.html">Information Systems</a>
+      <a href="video.html" class="active">Videografie</a>
+      <a href="index.html#kontakt">Kontakt</a>
+    </div>
+  </nav>
+
+  <header class="page-header container">
+    <span class="eyebrow">02 — Videografie</span>
+    <h1>Geschichten in Bewegung.</h1>
+  </header>
+
+  <!-- SHOWREEL
+       So trägst du ein Video ein:
+       YouTube: data-youtube="VIDEO_ID"   (die ID aus youtube.com/watch?v=VIDEO_ID)
+       Vimeo:   data-vimeo="VIDEO_ID"     (die Zahl aus vimeo.com/123456789)
+       Das Video lädt erst beim Klick, damit die Seite schnell bleibt. -->
+  <section class="container">
+    <div class="video-embed showreel" data-youtube="" data-title="Showreel 2026"></div>
+  </section>
+
+  <section class="container">
+    <div class="filter" role="group" aria-label="Kategorie filtern">
+      <button class="filter-btn active" data-filter="alle">Alle</button>
+      <button class="filter-btn" data-filter="imagefilm">Imagefilm</button>
+      <button class="filter-btn" data-filter="event">Event</button>
+      <button class="filter-btn" data-filter="kurzfilm">Kurzfilm</button>
+    </div>
+
+    <div class="grid video-grid">
+      <!-- Ein Projekt = ein <article>. Kopieren, anpassen, fertig. -->
+      <article class="card" data-category="imagefilm">
+        <div class="video-embed" data-youtube="" data-title="Projekt 1"></div>
+        <div class="card-body">
+          <h3>Imagefilm für Firma X</h3>
+          <p class="meta">2026 · Kamera, Schnitt, Color Grading</p>
+          <p>Kurz beschreiben: Was war das Ziel, was war deine Rolle?</p>
+        </div>
+      </article>
+
+      <article class="card" data-category="event">
+        <div class="video-embed" data-vimeo="" data-title="Projekt 2"></div>
+        <div class="card-body">
+          <h3>Event-Aftermovie</h3>
+          <p class="meta">2025 · Kamera, Schnitt</p>
+          <p>Kurze Beschreibung des Projekts.</p>
+        </div>
+      </article>
+
+      <article class="card" data-category="kurzfilm">
+        <div class="video-embed" data-youtube="" data-title="Projekt 3"></div>
+        <div class="card-body">
+          <h3>Kurzfilm „Titel“</h3>
+          <p class="meta">2025 · Regie, Schnitt, DaVinci Resolve</p>
+          <p>Kurze Beschreibung des Projekts.</p>
+        </div>
+      </article>
+
+      <article class="card" data-category="imagefilm">
+        <div class="video-embed" data-youtube="" data-title="Projekt 4"></div>
+        <div class="card-body">
+          <h3>Produktvideo</h3>
+          <p class="meta">2024 · Kamera, Schnitt</p>
+          <p>Kurze Beschreibung des Projekts.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="container gear">
+    <h2>Tools</h2>
+    <ul class="tags">
+      <li>DaVinci Resolve</li>
+      <li>Kamera: MODELL</li>
+      <li>Color Grading</li>
+      <li>Sounddesign</li>
+    </ul>
+  </section>
+
+  <footer class="footer">© <span id="year"></span> Jonas</footer>
+  <script src="script.js"></script>
+</body>
+</html>
