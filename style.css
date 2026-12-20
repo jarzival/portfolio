@@ -181,3 +181,6 @@ img { max-width: 100%; display: block; }
   .nav { flex-direction: column; gap: .8rem; }
   .grid { grid-template-columns: 1fr; }
 }
+
+/* Leere Unterseite (Inhalt folgt später) */
+.empty-page { min-height: 70vh; }
