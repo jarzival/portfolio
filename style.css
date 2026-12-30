@@ -184,3 +184,29 @@ img { max-width: 100%; display: block; }
 
 /* Leere Unterseite (Inhalt folgt später) */
 .empty-page { min-height: 70vh; }
+/* ---------- Projekte mit Einblenden (Information Systems) ---------- */
+.project {
+  display: grid; grid-template-columns: 1fr 1.4fr; gap: 3rem;
+  align-items: center; padding: 5rem 0; border-top: 1px solid var(--border);
+}
+.project:nth-of-type(even) .project-text { order: 2; }
+.project:nth-of-type(even) { grid-template-columns: 1.4fr 1fr; }
+.project h2 { font-family: var(--font-mono); font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1.2; margin: .4rem 0 1rem; }
+.project p { color: var(--muted); }
+.project figure img { width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--border); }
+.project.duo .project-media { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; }
+.project.duo figure:nth-child(2) { margin-top: 3rem; }
+
+/* Nur ausblenden, wenn JavaScript läuft – sonst bleibt alles sichtbar */
+.js .reveal { opacity: 0; transform: translateY(40px); transition: opacity 1.2s ease, transform 1.2s ease; }
+.js .reveal.visible { opacity: 1; transform: none; }
+.js .project.duo figure:nth-child(2).reveal { transition-delay: .35s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+}
+@media (max-width: 720px) {
+  .project, .project:nth-of-type(even) { grid-template-columns: 1fr; gap: 1.5rem; padding: 3rem 0; }
+  .project:nth-of-type(even) .project-text { order: 0; }
+  .project.duo figure:nth-child(2) { margin-top: 1.5rem; }
+}

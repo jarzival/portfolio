@@ -47,3 +47,17 @@ document.querySelectorAll(".filter-btn").forEach(btn => {
     });
   });
 });
+// ---------- Elemente beim Scrollen langsam einblenden ----------
+const revealItems = document.querySelectorAll(".reveal");
+if (revealItems.length && "IntersectionObserver" in window) {
+  document.documentElement.classList.add("js");
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealItems.forEach(el => observer.observe(el));
+}
