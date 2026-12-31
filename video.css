@@ -1,0 +1,61 @@
+/* ---------- Videografie-Seite ---------- */
+.video-page { --bg: #121212; overflow-x: hidden; }
+.video-page h1, .video-page .eyebrow, .wall { font-family: "Courier New", Courier, monospace; font-weight: 700; }
+.video-page h1 { font-style: normal; font-weight: 700; }
+.video-page .accent { color: var(--accent); }
+
+/* Star Wars oben, darunter große Videos versetzt mit viel Abstand */
+.video-page main.container { width: min(1400px, 90%); }
+.wall, .scatter { display: flex; flex-direction: column; gap: 18vh; }
+.wall { padding-bottom: 10vh; }
+.tile {
+  position: relative; aspect-ratio: var(--r);
+  width: calc(var(--w, 100) * .85%); margin-left: calc(var(--x, 0) * 1% + var(--w, 0) * .075%);
+  background: #171717; outline: 1px solid #3a3a3a; cursor: pointer;
+}
+.tile .media { position: absolute; inset: 0; }
+.hero { display: grid; grid-template-columns: 2.6fr 1fr; gap: 3rem; align-items: center; }
+.hero .tile { width: 100%; margin-left: 0; }
+.note { position: relative; font-size: clamp(1.6rem, 3vw, 2.6rem); line-height: 1.25; padding: 1rem; outline: 1px solid transparent; }
+.note .media { display: block; }
+.js-wall .note .media { opacity: 0; }
+.section-title { font-size: clamp(1.5rem, 3vw, 2.2rem); margin-bottom: -11vh; padding-top: 2rem; border-top: 1px solid #2a2a2e; }
+.tile .media { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tile figcaption, .tile .x { position: absolute; pointer-events: none; text-shadow: 0 1px 6px #000, 0 0 2px #000; z-index: 2; }
+.tile figcaption { top: .6rem; left: .75rem; display: grid; line-height: 1.25; }
+.tile .t { color: #9a9a9a; font-size: .75rem; }
+.tile .n { font-size: clamp(.95rem, 1.6vw, 1.35rem); }
+.tile .x { right: .75rem; bottom: .5rem; font-size: .85rem; color: var(--c, #fff); }
+.tile.soon { cursor: default; }
+
+/* Vor der Animation unsichtbar (nur mit JavaScript) */
+.js-wall .tile { background: transparent; outline-color: transparent; }
+.js-wall .tile .media { opacity: 0; }
+.js-wall .tile figcaption, .js-wall .tile .x { visibility: hidden; }
+
+/* Ebene für die Multi-Cursor-Animation */
+.fx { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+.fx > * { position: absolute; left: 0; top: 0; visibility: hidden; }
+.fx .spark, .fx .seed { font: 700 20px/20px "Courier New", monospace; width: 20px; height: 20px; text-align: center; }
+.fx .rect { background: #171717; border: 1px solid #3B82F6; box-sizing: border-box; }
+.fx .handle { width: 9px; height: 9px; background: #fff; border: 1px solid #3B82F6; }
+.fx .size { background: #3B82F6; color: #fff; font: 700 12px/1 "Courier New", monospace; padding: 4px 7px; white-space: nowrap; }
+.fx .cursor { overflow: visible; width: 24px; height: 40px; }
+
+/* Großansicht */
+.viewer { margin: auto; border: 0; padding: 0; background: transparent; max-width: 94vw; max-height: 94vh; overflow: visible; }
+.viewer::backdrop { background: rgba(0,0,0,.92); }
+.viewer .stage > * { display: block; max-width: 94vw; max-height: 86vh; }
+.viewer video.wide, .viewer img { width: min(94vw, 150vh); }
+.viewer video.tall { height: 86vh; }
+.viewer .close { position: fixed; top: 1rem; right: 1.25rem; width: 48px; height: 48px; border-radius: 50%; border: 1px solid #3a3a3a; background: #171717; color: #fff; font-size: 1.6rem; cursor: pointer; }
+
+@media (max-width: 720px) {
+  .wall, .scatter { gap: 14vh; }
+  .tile { width: 92%; margin-left: 0; }
+  .scatter .tile:nth-child(even) { margin-left: 8%; }
+  .scatter .tile.hoch { width: 64%; }
+  .hero { grid-template-columns: 1fr; gap: 1.25rem; }
+  .hero .tile { width: 100%; }
+  .section-title { margin-bottom: -6vh; }
+}
