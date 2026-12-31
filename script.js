@@ -53,11 +53,18 @@ if (revealItems.length && "IntersectionObserver" in window) {
   document.documentElement.classList.add("js");
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        observer.unobserve(entry.target);
-      }
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      observer.unobserve(el);
+      // Erst einblenden, wenn das Bild fertig geladen ist
+      const img = el.querySelector("img");
+      const ready = img ? img.decode().catch(() => {}) : Promise.resolve();
+      ready.then(() => el.classList.add("visible"));
     });
   }, { threshold: 0.15 });
-  revealItems.forEach(el => observer.observe(el));
+
+  // Kurz warten, damit auch das oberste Bild sichtbar einblendet
+  window.addEventListener("load", () => {
+    setTimeout(() => revealItems.forEach(el => observer.observe(el)), 300);
+  });
 }
